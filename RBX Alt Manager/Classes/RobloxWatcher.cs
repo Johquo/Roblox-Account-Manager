@@ -77,7 +77,7 @@ namespace RBX_Alt_Manager.Classes
                 {
                     if ((DateTime.Now - process.StartTime).TotalSeconds > 30) // Roblox shouldn't take that long to startup, right? Surely nobody will be using a potato with these settings.
                     {
-                        if (CloseIfMemoryLow && process.WorkingSet64 / 1024 / 1024 < MemoryLowValue)
+                        if (CloseIfMemoryLow && !ResourceLimiter.IsTrimmed(process.Id) && process.WorkingSet64 / 1024 / 1024 < MemoryLowValue)
                             Kill($"Low Memory ({process.WorkingSet64 / 1024 / 1024} < {MemoryLowValue})");
 
                         if (CloseIfWindowTitle && process.MainWindowTitle != ExpectedWindowTitle)
@@ -86,7 +86,7 @@ namespace RBX_Alt_Manager.Classes
                 }
                 catch (Exception x) { Program.Logger.Error($"Error with checking for Memory & Window Title: {x.Message}\n{x.StackTrace}"); }
 
-                if (RememberWindowPositions && (DateTime.Now - process.StartTime).TotalSeconds > 30)
+                if (RememberWindowPositions && !ResourceLimiter.IsResized(process.Id) && (DateTime.Now - process.StartTime).TotalSeconds > 30)
                 {
                     var TrackerMatch = Regex.Match(CommandLine, @"\-b (\d+)");
                     string TrackerID = TrackerMatch.Success ? TrackerMatch.Groups[1].Value : string.Empty;

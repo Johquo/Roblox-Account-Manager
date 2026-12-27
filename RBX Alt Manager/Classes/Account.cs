@@ -512,6 +512,7 @@ namespace RBX_Alt_Manager
             }
 
             try { ClientSettingsPatcher.PatchSettings(); } catch (Exception Ex) { Program.Logger.Error($"Failed to patch ClientAppSettings: {Ex}"); }
+            try { LaunchGraphics.Apply(this); } catch (Exception Ex) { Program.Logger.Error($"Failed to apply graphics limits: {Ex}"); }
 
             if (!GetCSRFToken(out string Token)) return $"ERROR: Account Session Expired, re-add the account or try again. (Invalid X-CSRF-Token)\n{Token}";
 

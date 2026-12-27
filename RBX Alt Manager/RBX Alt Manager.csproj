@@ -401,6 +401,9 @@
       <DependentUpon>GameControl.cs</DependentUpon>
     </Compile>
     <Compile Include="Classes\Presence.cs" />
+    <Compile Include="Classes\LaunchGraphics.cs" />
+    <Compile Include="Classes\LimitForms.cs" />
+    <Compile Include="Classes\LimitSettings.cs" />
     <Compile Include="Classes\ResourceLimiter.cs" />
     <Compile Include="Classes\RobloxProcess.cs" />
     <Compile Include="Classes\RobloxWatcher.cs" />
