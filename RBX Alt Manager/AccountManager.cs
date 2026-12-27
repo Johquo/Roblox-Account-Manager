@@ -687,6 +687,9 @@ namespace RBX_Alt_Manager
             else
                 ArgumentsB.Visible = true;
 
+            AccountsStrip.Items.Add("Resource limits...", null, (s, a) => ResourceLimiter.ShowDialog(AccountsView.SelectedObjects.Cast<Account>().ToList()));
+            ResourceLimiter.Start();
+
             if (General.Get<bool>("HideUsernames"))
                 HideUsernamesCheckbox.Checked = true;
 
